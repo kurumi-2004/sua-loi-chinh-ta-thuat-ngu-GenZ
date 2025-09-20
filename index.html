@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sửa Lỗi Chính Tả - Thuật Ngữ GenZ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>Sửa Lỗi Chính Tả - Thuật Ngữ GenZ</h1>
+            <div class="user-stats">
+                <div class="level">Cấp: <span id="user-level">1</span></div>
+                <div class="coins">Xu: <span id="user-coins">0</span></div>
+                <div class="hearts">
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="game-modes">
+                <h2>Chế độ chơi</h2>
+                <div class="mode-buttons">
+                    <button class="mode-button active" data-mode="classic">Cổ Điển</button>
+                    <button class="mode-button" data-mode="speed">Sửa Nhanh</button>
+                    <button class="mode-button" data-mode="hidden">Soi Lỗi Ẩn</button>
+                    <button class="mode-button" data-mode="slang">Giải Nghĩa</button>
+                    <button class="mode-button" data-mode="pvp">Thách Đấu</button>
+                    <button class="mode-button" data-mode="story">Câu Chuyện</button>
+                </div>
+            </div>
+            
+            <div class="game-screen">
+                <div class="level-info">
+                    <h2><span id="mode-title">Cổ Điển</span> - Màn <span id="current-level">1</span></h2>
+                    <div class="timer" id="timer">30</div>
+                </div>
+
+                <!-- Chế độ Cổ Điển -->
+                <div class="game-content mode-content" id="classic-mode">
+                    <div class="scenario">
+                        <div class="social-media-frame">
+                            <div class="profile">
+                                <img src="images/avatar-default.png" alt="Avatar" class="avatar">
+                                <span class="username">User123</span>
+                            </div>
+                            <div class="post-content" id="post-content">
+                                <!-- Nội dung bài đăng sẽ được thêm vào bằng JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="correction-area">
+                        <h3>Sửa lỗi:</h3>
+                        <div class="correction-options" id="correction-options">
+                            <!-- Các lựa chọn sẽ được thêm vào bằng JavaScript -->
+                        </div>
+                        <div class="correction-input">
+                            <textarea id="user-correction" placeholder="Hoặc nhập câu đúng tại đây..."></textarea>
+                            <button id="submit-correction">Gửi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chế độ Sửa Nhanh -->
+                <div class="game-content mode-content" id="speed-mode" style="display: none;">
+                    <div class="speed-info">
+                        <div class="combo-counter">
+                            <span>Combo: <span id="combo-count">0</span>x</span>
+                            <div class="combo-bar">
+                                <div class="combo-progress" id="combo-progress"></div>
+                            </div>
+                        </div>
+                        <div class="speed-score">
+                            <span>Điểm: <span id="speed-score-value">0</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="speed-challenge">
+                        <div class="challenge-text" id="speed-challenge-text">
+                            <!-- Nội dung thử thách sẽ được thêm vào bằng JavaScript -->
+                        </div>
+                        <div class="speed-input">
+                            <input type="text" id="speed-correction" placeholder="Gõ câu đúng nhanh nhất có thể...">
+                            <button id="speed-submit">Gửi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chế độ Soi Lỗi Ẩn -->
+                <div class="game-content mode-content" id="hidden-mode" style="display: none;">
+                    <div class="hidden-errors-container">
+                        <div class="paragraph-container">
+                            <p id="hidden-paragraph" class="interactive-paragraph">
+                                <!-- Đoạn văn sẽ được thêm vào bằng JavaScript -->
+                            </p>
+                        </div>
+                        <div class="error-counter">
+                            <span>Lỗi đã tìm thấy: <span id="found-errors">0</span>/<span id="total-errors">0</span></span>
+                        </div>
+                    </div>
+                    <div class="correction-panel">
+                        <div class="selected-text-display">
+                            <span>Từ đã chọn: </span>
+                            <span id="selected-text">Chưa chọn</span>
+                        </div>
+                        <div class="correction-input">
+                            <input type="text" id="hidden-correction" placeholder="Nhập từ đúng...">
+                            <button id="hidden-submit">Sửa</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chế độ Giải Nghĩa -->
+                <div class="game-content mode-content" id="slang-mode" style="display: none;">
+                    <div class="slang-container">
+                        <div class="slang-term">
+                            <h3>Thuật ngữ GenZ:</h3>
+                            <div class="term-display" id="slang-term">
+                                <!-- Thuật ngữ sẽ được thêm vào bằng JavaScript -->
+                            </div>
+                        </div>
+                        <div class="slang-context">
+                            <h4>Ngữ cảnh:</h4>
+                            <p id="slang-context">
+                                <!-- Ngữ cảnh sẽ được thêm vào bằng JavaScript -->
+                            </p>
+                        </div>
+                        <div class="slang-options">
+                            <h4>Chọn nghĩa đúng:</h4>
+                            <div class="meaning-options" id="meaning-options">
+                                <!-- Các lựa chọn sẽ được thêm vào bằng JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chế độ Thách Đấu -->
+                <div class="game-content mode-content" id="pvp-mode" style="display: none;">
+                    <div class="pvp-container">
+                        <div class="players-area">
+                            <div class="player player-1">
+                                <div class="player-info">
+                                    <img src="images/avatar-default.png" alt="Player 1" class="player-avatar">
+                                    <div class="player-name">Người chơi 1</div>
+                                    <div class="player-score">0 điểm</div>
+                                </div>
+                                <div class="player-input">
+                                    <textarea id="player1-correction" placeholder="Nhập câu đúng..."></textarea>
+                                    <button id="player1-submit">Gửi</button>
+                                </div>
+                            </div>
+                            <div class="vs-divider">VS</div>
+                            <div class="player player-2">
+                                <div class="player-info">
+                                    <img src="images/avatar-default.png" alt="Player 2" class="player-avatar">
+                                    <div class="player-name">Người chơi 2</div>
+                                    <div class="player-score">0 điểm</div>
+                                </div>
+                                <div class="player-input">
+                                    <textarea id="player2-correction" placeholder="Nhập câu đúng..."></textarea>
+                                    <button id="player2-submit">Gửi</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pvp-challenge">
+                            <div class="challenge-text" id="pvp-challenge-text">
+                                <!-- Nội dung thử thách sẽ được thêm vào bằng JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chế độ Câu Chuyện -->
+                <div class="game-content mode-content" id="story-mode" style="display: none;">
+                    <div class="story-container">
+                        <div class="story-header">
+                            <div class="platform-icon">
+                                <i class="fab fa-facebook" id="platform-icon"></i>
+                            </div>
+                            <div class="story-progress">
+                                <div class="progress-bar">
+                                    <div class="progress" id="story-progress"></div>
+                                </div>
+                                <div class="chapter-info">
+                                    Chương <span id="current-chapter">1</span>/<span id="total-chapters">5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <div class="story-message" id="story-message">
+                                <!-- Nội dung câu chuyện sẽ được thêm vào bằng JavaScript -->
+                            </div>
+                        </div>
+                        <div class="story-correction">
+                            <textarea id="story-correction" placeholder="Sửa lỗi trong tin nhắn..."></textarea>
+                            <button id="story-submit">Gửi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-feedback" id="game-feedback">
+                    <!-- Phản hồi sẽ được hiển thị ở đây -->
+                </div>
+
+                <div class="game-controls">
+                    <button id="hint-button" class="hint-button">
+                        <i class="fas fa-lightbulb"></i> Gợi ý (5 xu)
+                    </button>
+                    <button id="next-button" class="next-button" disabled>
+                        Tiếp theo <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <div class="modal" id="level-up-modal">
+            <div class="modal-content">
+                <h2>Lên Cấp!</h2>
+                <p>Chúc mừng! Bạn đã đạt cấp <span id="new-level">2</span></p>
+                <div class="rewards">
+                    <div class="reward">
+                        <i class="fas fa-coins"></i>
+                        <span>+<span id="level-coins">50</span> xu</span>
+                    </div>
+                </div>
+                <button id="continue-button">Tiếp tục</button>
+            </div>
+        </div>
+
+        <div class="modal" id="game-over-modal">
+            <div class="modal-content">
+                <h2>Hết lượt!</h2>
+                <p>Bạn đã hết năng lượng. Thử lại?</p>
+                <button id="retry-button">Chơi lại</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
